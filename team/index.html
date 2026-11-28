@@ -22,6 +22,35 @@
   .page { display:block; width:100%; height:auto; background:#fff; margin:0 auto 18px; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.06); border-radius:2px; }
   .blank { background:#fff; min-height:60vh; border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   footer { text-align:center; color:var(--muted); font-size:12px; padding:0 16px 32px; }
+  section { margin-bottom:34px; }
+  h2 { font-size:19px; margin:4px 0 4px; }
+  .lead { color:var(--muted); margin:0 0 16px; font-size:14px; }
+  .members { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .member { background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px; display:flex; gap:18px; }
+  .who { flex:none; width:122px; text-align:center; }
+  .who img { width:104px; height:104px; border-radius:50%; border:2px solid #6b4a2b; display:block; margin:6px auto 8px; object-fit:cover; }
+  .role { display:inline-block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#6b4a2b; font-weight:600; }
+  .who h3 { margin:0; font-size:15px; }
+  .where { margin:2px 0 0; color:var(--muted); font-size:12px; }
+  .info ul { margin:4px 0 10px; padding-left:16px; font-size:13.5px; line-height:1.45; color:#3a4357; }
+  .info li { margin-bottom:3px; } .info b { color:var(--ink); font-weight:600; }
+  .theme { margin:0; font-size:13px; border-top:1px solid var(--line); padding-top:8px; }
+  .theme span { display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .venn-wrap { background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px; display:grid; grid-template-columns:260px 1fr; gap:18px; align-items:center; }
+  .venn { width:100%; height:auto; }
+  .vc { font-size:12.5px; font-weight:700; fill:#1f2a44; letter-spacing:.04em; }
+  .vs { font-size:11px; fill:#5b6475; letter-spacing:.2em; }
+  .doms { display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; }
+  .dom { border-left:4px solid var(--c); padding-left:10px; }
+  .dom h4, .ctry h4 { margin:0 0 4px; font-size:14px; }
+  .dom ul, .ctry ul { margin:0; padding:0; list-style:none; font-size:13px; color:#3a4357; line-height:1.45; }
+  .dom b { font-weight:600; color:var(--muted); font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin-right:4px; }
+  .ctrys { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; align-items:start; }
+  .ctry { background:#fff; border:1px solid var(--line); border-radius:6px; padding:14px; }
+  .ctry small { color:var(--muted); font-weight:400; }
+  .ctry li { padding:3px 0; border-bottom:1px dashed #eceef2; } .ctry li:last-child { border:0; }
+  @media (max-width:760px){ .members{grid-template-columns:1fr} .venn-wrap{grid-template-columns:1fr} .venn{max-width:240px;margin:0 auto} .ctrys{grid-template-columns:1fr 1fr} }
+  @media (max-width:460px){ .member{flex-direction:column;align-items:center} .info{width:100%} .doms,.ctrys{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -41,7 +70,92 @@
   </div>
 </header>
 <main class="wrap">
-  <div class="blank"></div>
+  <section>
+    <h2>Core team</h2>
+    <p class="lead">An interdisciplinary team across architecture, building physics, AI and hardware, spanning Vietnam, Japan, China, the UK and Sweden.</p>
+    <div class="members">
+    <article class="member">
+      <div class="who">
+        <span class="role">PI</span>
+        <img src="img/lenatran.jpg" alt="Le Na Tran">
+        <h3>Le Na Tran</h3>
+        <p class="where">Vietnam · Japan · China</p>
+      </div>
+      <div class="info">
+        <ul><li>Ph.D. Eng. – <b>MEXT Scholar</b> (Japan)</li><li>Postdoc, Lecturer, <b>Expert Level A</b> (China)</li><li><b>Licensed Architect</b> (Vietnam)</li></ul>
+        <p class="theme"><span>Theme</span>Energy end-use · Architecture · Physics–data-driven modelling · Building energy efficiency · Human behaviour</p>
+      </div>
+    </article>
+    <article class="member">
+      <div class="who">
+        <span class="role">Advisor</span>
+        <img src="img/phuminhlam.jpg" alt="Phu Minh Lam">
+        <h3>Phu Minh Lam</h3>
+        <p class="where">United Kingdom · China</p>
+      </div>
+      <div class="info">
+        <ul><li><b>CEO-Founder, AI Expert</b> (UK)</li><li>Ph.D. Engineer, <b>UCL</b> (UK)</li><li><b>Highly talented engineer</b> (China)</li><li>Hangzhou Weiensixun Technology Co., Ltd.</li><li>Engineer Lead, Zhejiang Lab (Space and Earth Computational Sciences)</li></ul>
+        <p class="theme"><span>Theme</span>AI solutions · Physics</p>
+      </div>
+    </article>
+    <article class="member">
+      <div class="who">
+        <span class="role">Advisor</span>
+        <img src="img/shenghaoyin.jpg" alt="Shenghao Yin">
+        <h3>Shenghao Yin</h3>
+        <p class="where">China · Japan</p>
+      </div>
+      <div class="info">
+        <ul><li>Ph.D. Eng. – <b>Mechanical Engineer</b> (Japan)</li><li>Mechanical Design Engineer (China)</li><li>Institute of Physics, <b>Chinese Academy of Sciences</b> (China)</li></ul>
+        <p class="theme"><span>Theme</span>Hardware · Mechanical systems</p>
+      </div>
+    </article>
+    <article class="member">
+      <div class="who">
+        <span class="role">Collaborator</span>
+        <img src="img/dinhtran.jpg" alt="Dinh K. G. Tran">
+        <h3>Dinh K. G. Tran</h3>
+        <p class="where">Vietnam · Sweden</p>
+      </div>
+      <div class="info">
+        <ul><li><b>WASP Fellow</b>, Wallenberg AI (Sweden)</li><li>Ph.D. Student, Computing Science, MIT-huset, Umeå University (Sweden)</li><li><b>Lecturer</b>, Hanoi University of Science and Technology (Vietnam)</li></ul>
+        <p class="theme"><span>Theme</span>AI cybersecurity</p>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section>
+    <h2>Occupant-centric building science</h2>
+    <p class="lead">The SBEU proposal sits where five fields meet. Partners I have worked with in each field:</p>
+    <div class="venn-wrap">
+      <svg class="venn" viewBox="0 0 300 290" aria-hidden="true">
+        <g fill-opacity=".5" stroke="#fff" stroke-width="1.5">
+          <circle cx="150" cy="95" r="72" fill="#a8dcb5"/><circle cx="215" cy="140" r="72" fill="#d3e3ad"/>
+          <circle cx="190" cy="210" r="72" fill="#eedfa6"/><circle cx="110" cy="210" r="72" fill="#f6cfa8"/>
+          <circle cx="85" cy="140" r="72" fill="#c4d3e8"/>
+        </g>
+        <text x="150" y="146" text-anchor="middle" class="vc">OCCUPANT-CENTRIC</text>
+        <text x="150" y="163" text-anchor="middle" class="vc">BUILDING SCIENCE</text>
+        <text x="150" y="182" text-anchor="middle" class="vs">SBEU</text>
+      </svg>
+      <div class="doms">
+      <div class="dom" style="--c:#7fc79a"><h4>Energy &amp; Environment</h4><ul><li><b>China</b> iSMART – Qingdao University of Technology</li><li><b>Japan</b> The University of Kitakyushu</li><li><b>Japan</b> Jyukankyo Research Institute Inc.</li><li><b>Japan</b> Global Living Environment Planning Co., Ltd.</li></ul></div>
+      <div class="dom" style="--c:#b9cf86"><h4>Building Physics</h4><ul><li><b>China</b> Zhejiang University of Science and Technology (ZUST)</li><li><b>China</b> iSMART – Qingdao University of Technology</li></ul></div>
+      <div class="dom" style="--c:#e0c97a"><h4>Behavioural Studies</h4><ul><li><b>Japan</b> The University of Kitakyushu</li><li><b>China</b> Zhejiang University of Science and Technology</li><li><b>Vietnam</b> Hanoi Architectural University</li></ul></div>
+      <div class="dom" style="--c:#f0b27a"><h4>Architecture</h4><ul><li><b>Vietnam</b> Hanoi Architectural University</li><li><b>Vietnam</b> ACST – Ministry of Construction</li><li><b>US</b> Architects in Healthcare</li></ul></div>
+      <div class="dom" style="--c:#9fb6d6"><h4>Data Science</h4><ul><li><b>China</b> Hangzhou Weiensixun Technology Co., Ltd.</li><li><b>Vietnam</b> Hanoi University of Science and Technology</li><li><b>Sweden</b> Umeå University</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Institutions with collaborative work</h2>
+    <div class="ctrys">
+      <div class="ctry"><h4>China <small>5</small></h4><ul><li>iSMART – Qingdao University of Technology</li><li>Zhejiang University of Science and Technology</li><li>Zhejiang Lab</li><li>Hangzhou Weiensixun Technology Co., Ltd.</li><li>Baoye Group Co., Ltd.</li></ul></div>
+      <div class="ctry"><h4>Japan <small>3</small></h4><ul><li>The University of Kitakyushu</li><li>Jyukankyo Research Institute Inc.</li><li>Global Living Environment Planning Co., Ltd.</li></ul></div>
+      <div class="ctry"><h4>Vietnam <small>7</small></h4><ul><li>ACST – Ministry of Construction</li><li>VKIST – Ministry of Science and Technology</li><li>Hanoi University of Science and Technology</li><li>Hanoi Architectural University</li><li>Da Nang University</li><li>Da Nang University of Medical Technology and Pharmacy</li><li>Ho Chi Minh City University of Economics</li></ul></div>
+      <div class="ctry"><h4>Sweden <small>1</small></h4><ul><li>Umeå University</li></ul></div>
+    </div>
+  </section>
 </main>
 <footer>Team · last updated 28 Nov 2026</footer>
 </body>
