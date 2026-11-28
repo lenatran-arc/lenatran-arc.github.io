@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tran Le Na — Architecture Portfolio</title>
+<style>
+  :root{--bg:#1b1b1a;--ink:#ecebe6;--mute:#8d8b84;--line:#34332f;--acc:#c9b79c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:300;overflow:hidden}
+  header{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line)}
+  .brand{letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+  .brand b{font-weight:600}.brand span{color:var(--mute);margin-left:12px;letter-spacing:.12em}
+  .tools{display:flex;gap:6px}
+  .tools a,button{background:none;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;cursor:pointer;border-radius:2px;text-decoration:none}
+  .tools a:hover,button:hover{border-color:var(--acc);color:var(--acc)}
+  #stage{position:relative;height:calc(100% - 54px - 88px);display:flex;align-items:center;justify-content:center;padding:16px 68px}
+  #book{position:relative;perspective:2600px}
+  .half{position:absolute;top:0;width:50%;height:100%;background-color:#fff;background-size:200% 100%;background-repeat:no-repeat}
+  .L{left:0;background-position:left center}.R{left:50%;background-position:right center}
+  #book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0));pointer-events:none}
+  #book{box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.35,1);z-index:5}
+  .leaf.fwd{left:50%;transform-origin:left center}
+  .leaf.back{left:0;transform-origin:right center}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:#fff;background-size:200% 100%;background-repeat:no-repeat}
+  .face.b{transform:rotateY(180deg)}
+  .face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.18));opacity:0;transition:opacity .75s}
+  .leaf.turning .face::after{opacity:1}
+  #book{cursor:zoom-in}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+  .nav.prev{left:12px}.nav.next{right:12px}
+  .nav:disabled{opacity:.2;cursor:default;border-color:var(--line);color:var(--ink)}
+  #count{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.2em}
+  #thumbs{height:88px;display:flex;gap:8px;overflow-x:auto;padding:11px 20px;border-top:1px solid var(--line)}
+  #thumbs img{height:64px;flex:none;opacity:.45;cursor:pointer;border:1px solid transparent;background:#fff}
+  #thumbs img.on{opacity:1;border-color:var(--acc)}#thumbs img:hover{opacity:.85}
+  #zoom{position:fixed;inset:0;background:#0e0e0d;display:none;overflow:auto;z-index:10;cursor:zoom-out}
+  #zoom img{display:block;width:2600px;max-width:none;margin:0 auto}#zoom.show{display:block}
+  @media (max-width:700px){.brand span{display:none}#stage{padding:8px 6px}.nav{display:none}#thumbs{height:72px}#thumbs img{height:48px}#stage{height:calc(100% - 54px - 72px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Tran Le Na</b><span>Architecture Portfolio</span></div>
+  <div class="tools">
+    <a href="../">CV</a>
+    <button id="zoomBtn" title="View full size">Zoom</button>
+  </div>
+</header>
+<div id="stage">
+  <button class="nav prev" id="prev" aria-label="Previous pages">&#8249;</button>
+  <div id="book"><div class="half L" id="hl"></div><div class="half R" id="hr"></div></div>
+  <button class="nav next" id="next" aria-label="Next pages">&#8250;</button>
+  <div id="count"></div>
+</div>
+<div id="thumbs"></div>
+<div id="zoom"><img id="zimg" alt="Full-size spread"></div>
+<script>
+  const N=27, RATIO=2600/1839, pad=n=>String(n).padStart(2,'0');
+  const big=i=>`img/s-${pad(i)}.jpg`, small=i=>`img/t-${pad(i)}.jpg`;
+  const $=id=>document.getElementById(id);
+  const book=$('book'), hl=$('hl'), hr=$('hr'), stage=$('stage'), th=$('thumbs');
+  let cur=1, busy=false;
+  const bg=(el,i,side)=>{el.style.backgroundImage=`url(${big(i)})`;el.style.backgroundPosition=side+' center';};
+  function fit(){
+    const cs=getComputedStyle(stage), W=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight), H=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-14;
+    let w=W, h=w/RATIO; if(h>H){h=H;w=h*RATIO}
+    book.style.width=w+'px'; book.style.height=h+'px';
+  }
+  addEventListener('resize',fit);
+  for(let i=1;i<=N;i++){const t=document.createElement('img');t.src=small(i);t.loading='lazy';t.alt='Spread '+i;t.onclick=()=>go(i);th.appendChild(t);}
+  function label(i){ if(i===1) return 'COVER'; const a=2*(i-1), b=a+1; return `PAGES ${a}–${b}`; }
+  function ui(){
+    $('count').textContent=`${label(cur)}  ·  ${cur} / ${N}`;
+    $('prev').disabled=cur===1; $('next').disabled=cur===N;
+    [...th.children].forEach((t,k)=>t.classList.toggle('on',k===cur-1));
+    th.children[cur-1].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    try{history.replaceState(null,'','#spread-'+cur)}catch(e){}
+    [cur+1,cur-1].forEach(k=>{if(k>=1&&k<=N) new Image().src=big(k)});
+  }
+  function show(i){cur=i;bg(hl,i,'left');bg(hr,i,'right');ui();}
+  function turn(dir){
+    const to=cur+dir; if(busy||to<1||to>N) return;
+    busy=true;
+    const leaf=document.createElement('div'); leaf.className='leaf '+(dir>0?'fwd':'back');
+    const a=document.createElement('div'), b=document.createElement('div'); a.className='face'; b.className='face b';
+    if(dir>0){ bg(a,cur,'right'); bg(b,to,'left'); bg(hr,to,'right'); }
+    else     { bg(a,cur,'left');  bg(b,to,'right'); bg(hl,to,'left'); }
+    leaf.append(a,b); book.appendChild(leaf);
+    const im=new Image(); im.onload=im.onerror=()=>{
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{leaf.classList.add('turning');leaf.style.transform=`rotateY(${dir>0?-180:180}deg)`;}));
+    }; im.src=big(to);
+    leaf.addEventListener('transitionend',e=>{ if(e.propertyName!=='transform')return; show(to); leaf.remove(); busy=false; },{once:false});
+  }
+  function go(i){ i=Math.max(1,Math.min(N,i)); if(i===cur||busy) return; if(Math.abs(i-cur)===1) turn(i-cur); else show(i); }
+  $('prev').onclick=()=>turn(-1); $('next').onclick=()=>turn(1);
+  const zoom=$('zoom'), zimg=$('zimg');
+  function openZoom(){zimg.src=big(cur);zoom.classList.add('show');}
+  book.onclick=openZoom; $('zoomBtn').onclick=openZoom; zoom.onclick=()=>zoom.classList.remove('show');
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown') turn(1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp') turn(-1);
+    else if(e.key==='Escape') zoom.classList.remove('show');
+  });
+  let x0=null;
+  stage.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  stage.addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) turn(dx<0?1:-1); x0=null; });
+  fit();
+  const m=location.hash.match(/^#spread-(\d+)$/); show(m?Math.max(1,Math.min(N,+m[1])):1);
+</script>
+</body>
+</html>
